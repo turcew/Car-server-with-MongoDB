@@ -1,21 +1,15 @@
+const http = require("http");
+
 require("dotenv").config();
-const express = require("express");
 
-const dbMongo = require("./src/models");
-const { cars, types } = require("./src/constants");
+require("./src/models");
+const app = require("./src/app");
 
-const { Car, Type } = dbMongo;
-
-const app = express();
-
-app.use(express.json());
-
-const createTypes = async () => {
-  await Type.insertMany(types);
-};
-
-// createTypes();
-
+const HOST_NAME = process.env.HOST || "127.0.0.1";
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => console.log(`Server has been started on port ${PORT}`));
+const server = http.createServer(app);
+
+server.listen(PORT, HOST_NAME, () => {
+  console.log(`Server running at http://${HOST_NAME}:${PORT}`);
+});

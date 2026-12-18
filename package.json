@@ -1,22 +1,25 @@
 {
-  "name": "car-server-with-mongodb",
+  "name": "cars-mongo-server",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express server for cars database with MongoDB and Mongoose",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon ./index.js"
+    "start": "nodemon --trace-warnings ./index.js",
+    "seed": "node seeders/seed.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "http-errors": "^2.0.1",
-    "mongodb": "^7.10.0",
-    "mongoose": "^9.13.2",
-    "nodemon": "^3.1.11",
-    "yup": "^1.7.1"
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "http-errors": "^2.0.0",
+    "mongoose": "^9.13.6",
+    "multer": "^1.4.5-lts.1",
+    "yup": "^1.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
   }
 }
