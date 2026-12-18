@@ -1,0 +1,42 @@
+
+### Get all types
+GET http://localhost:5000/api/types
+Content-Type: application/json
+
+###
+
+### Get type by ID
+GET http://localhost:5000/api/types/REPLACE_WITH_TYPE_ID
+Content-Type: application/json
+
+###
+
+### Get type with its cars
+GET http://localhost:5000/api/types/REPLACE_WITH_TYPE_ID/cars
+Content-Type: application/json
+
+###
+
+### Create type
+POST http://localhost:5000/api/types
+Content-Type: application/json
+
+{
+  "name": "пікапи"
+}
+
+###
+
+### Update type
+PUT http://localhost:5000/api/types/REPLACE_WITH_TYPE_ID
+Content-Type: application/json
+
+{
+  "name": "пікапи / вантажні"
+}
+
+###
+
+### Delete type
+DELETE http://localhost:5000/api/types/REPLACE_WITH_TYPE_ID
+Content-Type: application/json

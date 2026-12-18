@@ -1,0 +1,146 @@
+GET http://localhost:5000/api/cars?page=1&result=5
+Content-Type: application/json
+
+### GET by page
+
+GET http://localhost:5000/api/cars?page=2&result=5
+Content-Type: application/json
+
+### GET by id
+
+GET http://localhost:5000/api/cars/4
+Content-Type: application/json
+
+###
+
+### Get cars by brand
+GET http://localhost:5000/api/cars/brand/Toyota
+Content-Type: application/json
+
+###
+
+### Get cars by color
+GET http://localhost:5000/api/cars/color/білий
+Content-Type: application/json
+
+###
+
+### Get old cars
+GET http://localhost:5000/api/cars/year?year=2020
+Content-Type: application/json
+
+###
+
+### cars grouped by type
+GET http://localhost:5000/api/cars/aggregation/by-type
+Content-Type: application/json
+
+###
+
+### Get cars by type name
+GET http://localhost:5000/api/cars/type/спортивні
+Content-Type: application/json
+
+###
+
+### Create car
+POST http://localhost:5000/api/cars
+Content-Type: application/json
+
+{
+  "brand": "ZAU",
+  "model": "Ret",
+  "year": 2019,
+  "color": "зелений",
+  "engine_type": "бензин",
+  "bodywork_type": "позашляховик",
+  "gear_type": "механіка",
+  "new": false,
+  "logo": "uploads/uaz-hunter.png",
+  "typeId": "REPLACE_WITH_TYPE_ID"
+}
+
+###
+
+### Create car with image
+POST http://localhost:5000/api/cars
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="brand"
+
+Toyota
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="model"
+
+Corolla
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="year"
+
+2022
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="color"
+
+червоний
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="engine_type"
+
+бензин
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="bodywork_type"
+
+седан
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="gear_type"
+
+автомат
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="new"
+
+true
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="typeId"
+
+REPLACE_WITH_TYPE_ID
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="logo"; filename="logo.png"
+Content-Type: image/png
+
+< ./logo.png
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+### Full update car (PUT)
+PUT http://localhost:5000/api/cars/REPLACE_WITH_CAR_ID
+Content-Type: application/json
+
+{
+  "brand": "Toyota",
+  "model": "Camry Hybrid",
+  "year": 2024,
+  "color": "чорний",
+  "engine_type": "гібрид",
+  "bodywork_type": "седан",
+  "gear_type": "автомат",
+  "new": true,
+  "logo": "uploads/toyota-camry.png",
+  "typeId": "REPLACE_WITH_TYPE_ID"
+}
+
+###
+
+### Partial update car (PATCH)
+PATCH http://localhost:5000/api/cars/REPLACE_WITH_CAR_ID
+Content-Type: application/json
+
+{
+  "color": "синій",
+  "new": false
+}
+
+###
+
+### Delete car
+DELETE http://localhost:5000/api/cars/REPLACE_WITH_CAR_ID
+Content-Type: application/json

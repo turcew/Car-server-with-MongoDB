@@ -5,7 +5,7 @@ const mongoose = require("mongoose");
 
 const env = process.env.NODE_ENV || "development";
 const basename = path.basename(__filename);
-const pathToConfig = path.resolve("src", "config", "mongoConfig");
+const pathToConfig = path.resolve(__dirname, "..", "config", "mongoConfig");
 
 const config = require(pathToConfig)[env];
 

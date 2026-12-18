@@ -10,8 +10,10 @@ const typeSchema = new Schema(
       type: String,
       required: true,
       unique: true,
+      trim: true,
       validate: {
         validator: (value) => TYPE_VALIDATION_SCHEMA.isValidSync(value),
+        message: "Invalid type name",
       },
     },
   },
